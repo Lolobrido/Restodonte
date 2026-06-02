@@ -1,7 +1,7 @@
 import React from 'react';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import TabNavigator from './TabNavigator';
-import { View, Text, StyleSheet, Image, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, Image, TouchableOpacity, Platform } from 'react-native';
 
 const Drawer = createDrawerNavigator();
 
@@ -39,9 +39,13 @@ export default function DrawerNavigator() {
       drawerContent={(props) => <CustomDrawerContent {...props} />}
       screenOptions={{ 
         headerShown: false,
-        drawerType: 'slide',
+        drawerType: Platform.OS === 'web' ? 'front' : 'slide',
         drawerPosition: 'left',
-        swipeEdgeWidth: 100,
+        swipeEdgeWidth: Platform.OS === 'web' ? 150 : 100,
+        overlayColor: 'rgba(0,0,0,0.5)',
+        drawerStyle: {
+          width: 280,
+        },
       }}
     >
       <Drawer.Screen name="MainTabs" component={TabNavigator} />
