@@ -7,10 +7,7 @@ export default function HomeScreen({ navigation }) {
   return (
     <ScrollView style={styles.container}>
       <View style={styles.header}>
-        <TouchableOpacity 
-          onPress={() => navigation.openDrawer()}
-          hitSlop={{ top: 15, bottom: 15, left: 15, right: 15 }}
-        >
+        <TouchableOpacity onPress={() => navigation.openDrawer()}>
           <Text style={styles.menuIcon}>☰</Text>
         </TouchableOpacity>
         <Text style={styles.headerTitle}>Restodontè</Text>
